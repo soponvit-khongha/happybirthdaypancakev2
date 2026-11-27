@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สุขสันต์วันเกิดแพนเค้ก 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF6F7;--ink:#4A3640;--soft:#8C7580;--pink:#EFA3B8;--pink2:#E58FA8;--line:#F3DCE3;--night:#171015;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Thai','Sarabun',system-ui,sans-serif;font-weight:300;overflow:hidden;position:relative}
+[hidden]{display:none!important}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);z-index:1;pointer-events:none}
+.b1{width:60vmax;height:60vmax;left:-25vmax;top:-30vmax;background:#FFE1E8}
+.b2{width:50vmax;height:50vmax;right:-22vmax;bottom:-26vmax;background:#FFD9E3}
+#dark{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 58%,#2a1b24,var(--night) 70%);opacity:0;transition:opacity 1.4s;z-index:5;pointer-events:none}
+body.night #dark{opacity:1}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;
+padding:24px;z-index:10;opacity:0;pointer-events:none;transition:opacity .9s,color .9s}
+.scene.on{opacity:1;pointer-events:auto}
+body.night .scene{color:#F6E4EA}
+h1{margin:0;font-family:'Cormorant Garamond','Noto Sans Thai',serif;font-style:italic;font-weight:300;font-size:clamp(3.2rem,15vw,6.4rem);line-height:1;letter-spacing:-.01em}
+.nm{font-size:clamp(1.1rem,4.5vw,1.4rem);letter-spacing:.35em;font-weight:400;color:var(--pink2);margin-top:6px}
+.ln{width:44px;height:1px;background:var(--pink);margin:6px 0}
+p{margin:0;font-size:1rem;line-height:1.8;color:var(--soft)}
+body.night .scene p{color:#CDB3BD}
+h2{margin:0;font-weight:400;font-size:clamp(1.25rem,5vw,1.55rem);letter-spacing:.02em}
+.btn{font:inherit;font-weight:500;font-size:1rem;letter-spacing:.04em;color:#3A2630;background:var(--pink);border:0;border-radius:999px;padding:13px 34px;cursor:pointer;transition:background .2s,transform .15s}
+.btn:hover{background:#F4B6C7}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+body.night button:focus-visible{outline-color:#fff}
+.ch{display:inline-block;animation:rise 1s both cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
+#cakeWrap{position:relative;width:min(66vw,270px)}
+#cakeWrap svg{width:100%;height:auto;display:block;position:relative}
+.glow{position:absolute;left:50%;top:0;width:170%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+background:radial-gradient(circle,rgba(255,190,120,.4),rgba(255,160,120,.1) 42%,transparent 66%);opacity:0;transition:opacity 1.4s;pointer-events:none}
+body.night #s2.on:not(.out) .glow{opacity:1}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fk .6s ease-in-out infinite;transition:opacity .4s,transform .4s}
+@keyframes fk{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(.92,1.08) rotate(2deg)}}
+#s2.out .fl{animation:none;opacity:0;transform:scale(.2)}
+.sm circle{opacity:0;transform-box:fill-box;transform-origin:center}
+#s2.out .sm circle{animation:sm 2s ease-out forwards}
+@keyframes sm{0%{opacity:.6;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-44px) scale(2.2)}}
+#fv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:8;mix-blend-mode:screen;opacity:0;transition:opacity 1.2s;pointer-events:none;background:transparent}
+#fv.on{opacity:1}
+#cheer{position:fixed;left:0;right:0;bottom:calc(12vh + env(safe-area-inset-bottom,0px));text-align:center;z-index:9;pointer-events:none;
+font-family:'Cormorant Garamond','Noto Sans Thai',serif;font-style:italic;font-size:clamp(1.8rem,7vw,2.6rem);color:#F6E4EA;opacity:0;transition:opacity 1.4s}
+#cheer.on{opacity:1}
+#plane{position:fixed;left:50%;bottom:22vh;width:130px;margin-left:-65px;z-index:12;transition:opacity .5s}
+#plane svg{width:100%;display:block;filter:drop-shadow(0 10px 8px rgba(120,60,80,.18))}
+#plane.landed svg{animation:fl2 3s ease-in-out infinite}
+@keyframes fl2{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-2deg)}}
+#plane.gone{opacity:0;pointer-events:none}
+#collect{position:fixed;left:50%;bottom:calc(8vh + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:13;opacity:0;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#collect.on{opacity:1;pointer-events:auto}
+#mute{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);font-size:1.05rem;
+background:rgba(255,255,255,.75);color:var(--ink);cursor:pointer}
+#lw{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(255,246,247,.92);backdrop-filter:blur(8px);
+opacity:0;pointer-events:none;transition:opacity .7s;padding:20px}
+#lw.on{opacity:1;pointer-events:auto}
+#lw>*{grid-area:1/1}
+.env{position:relative;width:min(76vw,290px);height:190px;background:#F4C3D0;border-radius:6px;box-shadow:0 18px 40px rgba(140,70,95,.18);perspective:700px;transition:opacity .6s,transform .6s}
+.env::after{content:"";position:absolute;inset:0;border-radius:6px;background:#F9D6E0;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;left:0;right:0;top:0;height:56%;background:var(--pink2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:2;transition:transform .9s}
+.env.open .flap{transform:rotateX(180deg);background:#FBE3EA;z-index:0}
+.env.gone{opacity:0;transform:translateY(50px) scale(.94);pointer-events:none}
+.paper{width:min(88vw,400px);max-height:80vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:6px;
+padding:40px 30px 30px;box-shadow:0 24px 50px rgba(140,70,95,.16);opacity:0;transform:translateY(50px);pointer-events:none;
+transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.paper.show{opacity:1;transform:none;pointer-events:auto}
+.paper h3{margin:0 0 4px;font-family:'Cormorant Garamond','Noto Sans Thai',serif;font-style:italic;font-weight:300;font-size:2rem;line-height:1.15}
+.paper .ln{margin:14px 0 20px;background:var(--pink)}
+.paper p{margin:0 0 14px;color:var(--ink);line-height:1.95;font-size:.98rem;text-align:left}
+.paper .sig{text-align:right;color:var(--pink2);font-weight:500;margin-top:20px}
+.paper .btn{margin-top:14px;font-size:.92rem;padding:10px 24px;background:transparent;border:1px solid var(--pink);color:var(--ink)}
+.paper .btn:hover{background:#FFEEF2}
+@media (prefers-reduced-motion:reduce){.fl,#plane.landed svg,.ch{animation:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div id="dark"></div>
+
+<section class="scene on" id="s1">
+  <h1 id="title"><span class="w">Happy</span><br><span class="w">Birthday</span></h1>
+  <div class="ln"></div>
+  <div class="nm" id="nm"></div>
+  <p style="margin-top:10px">มีอะไรบางอย่างรออยู่<br>กดปุ่มด้านล่างเลย</p>
+  <button class="btn" id="go">เริ่มเลย</button>
+</section>
+
+<section class="scene" id="s2">
+  <div id="cakeWrap">
+    <div class="glow"></div>
+    <svg viewBox="0 0 300 270" aria-label="เค้กวันเกิดจุดเทียน">
+      <ellipse cx="150" cy="248" rx="128" ry="12" fill="#F6DDE4"/>
+      <rect x="52" y="168" width="196" height="76" rx="10" fill="#F6C3D1"/>
+      <path d="M52 182Q52 166 68 166H232Q248 166 248 182Q238 198 226 186Q214 200 202 186Q190 200 178 186Q166 200 154 186Q142 200 130 186Q118 200 106 186Q94 200 82 186Q70 198 60 188Q54 192 52 182Z" fill="#FFF8F5"/>
+      <rect x="88" y="110" width="124" height="58" rx="10" fill="#EFA3B8"/>
+      <path d="M88 124Q88 108 104 108H196Q212 108 212 124Q202 138 190 126Q178 140 166 126Q154 140 142 126Q130 140 118 126Q106 140 96 128Q90 132 88 124Z" fill="#FFF8F5"/>
+      <g fill="#FFF8F5"><rect x="117" y="66" width="7" height="44" rx="2"/><rect x="146.5" y="66" width="7" height="44" rx="2"/><rect x="176" y="66" width="7" height="44" rx="2"/></g>
+      <g transform="translate(120.5 64)"><g class="fl"><path d="M0 0C-7-8-3-17 0-25 3-17 7-8 0 0Z" fill="#FFB65C"/><path d="M0 0C-3.500-5-2-10 0-14 2-10 3.500-5 0 0Z" fill="#FFF1B8"/></g></g>
+      <g transform="translate(150 64)"><g class="fl" style="animation-delay:-.2s"><path d="M0 0C-7-8-3-17 0-25 3-17 7-8 0 0Z" fill="#FFB65C"/><path d="M0 0C-3.500-5-2-10 0-14 2-10 3.500-5 0 0Z" fill="#FFF1B8"/></g></g>
+      <g transform="translate(179.500 64)"><g class="fl" style="animation-delay:-.4s"><path d="M0 0C-7-8-3-17 0-25 3-17 7-8 0 0Z" fill="#FFB65C"/><path d="M0 0C-3.500-5-2-10 0-14 2-10 3.500-5 0 0Z" fill="#FFF1B8"/></g></g>
+      <g class="sm" fill="#E8DCE2"><circle cx="120" cy="52" r="6"/><circle cx="150" cy="52" r="6" style="animation-delay:.15s"/><circle cx="180" cy="52" r="6" style="animation-delay:.3s"/></g>
+    </svg>
+  </div>
+  <h2 id="wishTxt">หลับตา แล้วอธิษฐานนะ</h2>
+  <p id="wishSub">ขอให้สมหวังทุกอย่างเลย<br>พร้อมแล้วค่อยเป่าเทียน</p>
+  <button class="btn" id="blow">เป่าเทียน</button>
+</section>
+
+<video id="fv" muted playsinline preload="auto" src="media/fireworks.mp4"></video>
+<div id="cheer">Happy Birthday</div>
+
+<div id="plane" hidden>
+  <svg viewBox="0 0 300 230" aria-label="จรวดกระดาษ">
+    <path d="M262 3L52 128L118 152Z" fill="#F4B9CB"/>
+    <path d="M262 3L118 152L150 160Z" fill="#EAA0B7"/>
+    <path d="M262 3L150 160L258 118Z" fill="#FBDCE5"/>
+    <path d="M118 152L150 160L135 224Z" fill="#E48CA8"/>
+    <path d="M150 160L178 204L135 224Z" fill="#D87897"/>
+  </svg>
+</div>
+<button class="btn" id="collect">เก็บจรวด</button>
+
+<div id="lw">
+  <div class="env" id="env"><div class="flap"></div></div>
+  <div class="paper" id="paper">
+    <h3 id="ph"></h3>
+    <div class="ln"></div>
+    <div id="pm"></div>
+    <p class="sig" id="ps"></p>
+    <button class="btn" id="again">เล่นอีกครั้ง</button>
+  </div>
+</div>
+
+<audio id="bgm" preload="auto" src="media/music.mp3"></audio>
+<button id="mute" hidden aria-label="เปิด/ปิดเสียง">♪</button>
+
+<script>
+/* ===== แก้ตรงนี้ได้เลย ===== */
+const NAME = "แพนเค้ก";
+const FROM = "จาก มหาเทพโสภณวิทย์";
+const MESSAGE = [
+  "วันนี้วันเกิดใครน้าา 🎂 Happy Birthday นะ ขอให้นอนหลับดีขึ้น กินข้าวแซ่บๆ แล้วก็ได้ไปเที่ยวต่างประเทศด้วยกันนะ",
+  "เรารู้จักกันเพราะกิจกรรมของมหาลัยวิทย์ รู้สึกโชคดีมากๆ เลยนะที่ได้เป็นเพื่อนกับแพนเค้ก",
+  "ขอให้ต่อจากนี้ไม่ว่าเจอปัญหาอะไรก็ผ่านไปได้ด้วยดี ได้ใช้ชีวิตที่แพนเค้กต้องการแบบเต็มที่ ขอให้เจอน้องหมาน้องแมวน่ารักๆ",
+  "เวลาเจอเรื่องอะไรหนักๆ ก็ขอให้อย่าลืมว่ายังมีคนรอบตัวรอช่วยอยู่นะ",
+  "พิมพ์ยาวแล้ว เดี๋ยวจะหลับซะก่อน",
+  "สุดท้ายแล้วคือขอให้ประสบความสำเร็จในทุกด้านของชีวิตนะ แพนเค้กกกก 💗"
+];
+/* ========================= */
+
+const $ = id => document.getElementById(id);
+$('nm').textContent = NAME;
+$('ph').textContent = 'Happy Birthday, ' + NAME;
+$('ps').textContent = FROM;
+MESSAGE.forEach(t => { const p = document.createElement('p'); p.textContent = t; $('pm').appendChild(p); });
+document.querySelectorAll('.w').forEach((w, wi) => {
+  const s = w.textContent; w.textContent = '';
+  [...s].forEach((ch, i) => { const e = document.createElement('span'); e.className = 'ch'; e.textContent = ch; e.style.animationDelay = (wi * .5 + i * .05) + 's'; w.appendChild(e); });
+});
+
+const bgm = $('bgm'), fv = $('fv');
+let muted = false;
+bgm.volume = .7;
+const MUSIC_START = 40; /* วินาทีที่เพลงเริ่มเล่น */
+function startMusic() {
+  const seek = () => { try { bgm.currentTime = MUSIC_START; } catch (e) {} };
+  if (bgm.readyState >= 1) seek(); else bgm.addEventListener('loadedmetadata', seek, { once: true });
+  bgm.play().catch(() => {});
+}
+bgm.addEventListener('ended', () => { bgm.currentTime = MUSIC_START; bgm.play().catch(() => {}); });
+function fade(to, ms) {
+  const from = bgm.volume, t0 = performance.now();
+  (function s(t) { const k = Math.min((t - t0) / ms, 1); bgm.volume = from + (to - from) * k; if (k < 1) requestAnimationFrame(s); })(t0);
+}
+$('mute').onclick = () => {
+  muted = !muted; bgm.muted = muted; $('mute').textContent = muted ? '✕' : '♪';
+};
+
+$('go').onclick = () => {
+  startMusic(); $('mute').hidden = false; $('s1').classList.remove('on');
+  setTimeout(() => document.body.classList.add('night'), 700);
+  setTimeout(() => $('s2').classList.add('on'), 1900);
+};
+$('blow').onclick = () => {
+  $('blow').disabled = true; $('s2').classList.add('out');
+  $('wishTxt').textContent = 'คำอธิษฐานส่งถึงดวงดาวแล้ว';
+  $('wishSub').textContent = 'ลองมองท้องฟ้าดูนะ';
+  fv.play().then(() => { fv.pause(); fv.currentTime = 0; }).catch(() => {});
+  setTimeout(() => $('s2').classList.remove('on'), 2300);
+  setTimeout(fireworks, 3600);
+};
+function fireworks() {
+  let ended = false;
+  const done = () => { if (ended) return; ended = true; $('cheer').classList.remove('on'); fv.classList.remove('on'); setTimeout(lightsOn, 1500); };
+  fv.currentTime = 0; fv.muted = true;
+  fv.onended = done; fv.onerror = () => setTimeout(done, 1500);
+  fv.play().then(() => {
+    fv.classList.add('on');
+    setTimeout(() => $('cheer').classList.add('on'), 2500);
+    setTimeout(() => $('cheer').classList.remove('on'), 12000);
+  }).catch(() => setTimeout(done, 800));
+}
+function lightsOn() { document.body.classList.remove('night'); setTimeout(flyPlane, 1400); }
+function flyPlane() {
+  const r = $('plane'); r.hidden = false;
+  const a = r.animate([
+    { transform: 'translate(-65vw,-85vh) rotate(105deg) scale(.7)', offset: 0 },
+    { transform: 'translate(-30vw,-38vh) rotate(75deg) scale(.85)', offset: .45 },
+    { transform: 'translate(-10vw,-12vh) rotate(40deg) scale(.95)', offset: .75 },
+    { transform: 'translate(-2vw,-2vh) rotate(18deg) scale(1)', offset: .92 },
+    { transform: 'translate(0,0) rotate(8deg) scale(1)', offset: 1 }
+  ], { duration: 3400, easing: 'cubic-bezier(.35,.1,.3,1)', fill: 'forwards' });
+  a.onfinish = () => { r.classList.add('landed'); $('collect').classList.add('on'); };
+}
+$('collect').onclick = () => {
+  $('collect').classList.remove('on'); $('plane').classList.add('gone');
+  setTimeout(() => $('lw').classList.add('on'), 500);
+  setTimeout(() => $('env').classList.add('open'), 1500);
+  setTimeout(() => { $('env').classList.add('gone'); $('paper').classList.add('show'); }, 2700);
+};
+$('again').onclick = () => location.reload();
+</script>
+</body>
+</html>
